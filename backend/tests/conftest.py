@@ -4,6 +4,10 @@ import os
 os.environ["DATABASE_URL"] = "sqlite:///./test_nagari.db"
 os.environ["ADMIN_API_KEY"] = "test-admin-key"
 os.environ["RATE_LIMIT_PER_HOUR"] = "1000"
+<<<<<<< Updated upstream
+=======
+os.environ["RESEND_API_KEY"] = ""
+>>>>>>> Stashed changes
 os.environ["SMTP_USER"] = ""
 os.environ["SMTP_PASSWORD"] = ""
 

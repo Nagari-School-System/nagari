@@ -4,6 +4,11 @@ import smtplib
 from email.message import EmailMessage
 from html import escape
 
+<<<<<<< Updated upstream
+=======
+import httpx
+
+>>>>>>> Stashed changes
 from .config import get_settings
 from .models import DemoRequest
 from .schemas import ROLE_LABELS
@@ -66,6 +71,7 @@ def build_notification(req: DemoRequest) -> EmailMessage:
     return msg
 
 
+<<<<<<< Updated upstream
 def send_notification(req: DemoRequest) -> bool:
     """Send the notification. Returns True on success. Never raises."""
     s = get_settings()
@@ -78,6 +84,51 @@ def send_notification(req: DemoRequest) -> bool:
             server.login(s.smtp_user, s.smtp_password)
             server.send_message(build_notification(req))
         return True
+=======
+def _send_resend(req: DemoRequest) -> bool:
+    s = get_settings()
+    msg = build_notification(req)
+    text = msg.get_body(preferencelist=("plain",)).get_content()
+    html = msg.get_body(preferencelist=("html",)).get_content()
+    resp = httpx.post(
+        "https://api.resend.com/emails",
+        headers={"Authorization": f"Bearer {s.resend_api_key}"},
+        json={
+            "from": s.resend_from,
+            "to": [s.notify_email],
+            "reply_to": req.email,
+            "subject": str(msg["Subject"]),
+            "text": text,
+            "html": html,
+        },
+        timeout=15,
+    )
+    if resp.status_code >= 300:
+        log.error("Resend rejected request %s: %s %s", req.id, resp.status_code, resp.text[:300])
+        return False
+    return True
+
+
+def _send_smtp(req: DemoRequest) -> bool:
+    s = get_settings()
+    with smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=15) as server:
+        server.starttls()
+        server.login(s.smtp_user, s.smtp_password)
+        server.send_message(build_notification(req))
+    return True
+
+
+def send_notification(req: DemoRequest) -> bool:
+    """Send the notification. Returns True on success. Never raises."""
+    s = get_settings()
+    try:
+        if s.resend_api_key:
+            return _send_resend(req)
+        if s.smtp_user and s.smtp_password:
+            return _send_smtp(req)
+        log.warning("No email provider configured; skipping email for request %s", req.id)
+        return False
+>>>>>>> Stashed changes
     except Exception:
         log.exception("Failed to send notification for request %s", req.id)
         return False

@@ -58,6 +58,7 @@ curl -X PATCH http://localhost:8000/api/demo-requests/1/status \
 pytest
 ```
 
+<<<<<<< Updated upstream
 ## Deploying
 
 - Set the same variables from `.env.example` on your host (Render, Railway, a VPS).
@@ -67,3 +68,35 @@ pytest
 - SQLite is a single file, so on hosts with ephemeral disks (Render free tier, Railway
   without a volume) it will be wiped on redeploy. Use Postgres there: set `DATABASE_URL`
   and `pip install "psycopg[binary]"`.
+=======
+## Deploying (Render + Neon + Resend)
+
+Backend on Render (web service), database on Neon (Postgres), email through Resend.
+
+Render settings:
+
+- Root Directory: `backend`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`
+- Health Check Path: `/health`
+
+Render environment variables:
+
+| Variable | Value |
+|---|---|
+| `PYTHON_VERSION` | `3.12.3` |
+| `DATABASE_URL` | Neon connection string |
+| `RESEND_API_KEY` | key from resend.com |
+| `NOTIFY_EMAIL` | `nagarischoolsystem@gmail.com` |
+| `CORS_ORIGINS` | your live frontend URL, e.g. `https://yoursite.com` (no trailing slash) |
+| `ADMIN_API_KEY` | long random string |
+
+Then set `NEXT_PUBLIC_API_URL` on the frontend host to the Render URL and redeploy the frontend.
+
+Notes:
+
+- Render free web services block SMTP ports, which is why production uses Resend (HTTPS).
+- `--forwarded-allow-ips="*"` is required on Render. Without it every visitor looks like one IP
+  and the rate limit blocks everyone after a few submissions.
+- Free web services sleep after 15 minutes idle; the first request afterwards takes about a minute.
+>>>>>>> Stashed changes

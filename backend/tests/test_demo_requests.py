@@ -65,6 +65,10 @@ def test_international_phone_accepted(client):
 def test_email_failure_does_not_fail_submission(client):
     with patch("app.email_service.smtplib.SMTP", side_effect=OSError("smtp down")), \
          patch("app.email_service.get_settings") as gs:
+<<<<<<< Updated upstream
+=======
+        gs.return_value.resend_api_key = ""
+>>>>>>> Stashed changes
         gs.return_value.smtp_user = "x@gmail.com"
         gs.return_value.smtp_password = "pw"
         gs.return_value.smtp_host = "h"
@@ -130,3 +134,59 @@ def test_timestamps_are_utc_tagged(client):
         client.post("/api/demo-requests", json=VALID)
     created = client.get("/api/demo-requests", headers=ADMIN).json()[0]["created_at"]
     assert created.endswith("Z") or created.endswith("+00:00")
+<<<<<<< Updated upstream
+=======
+
+
+def _fake_req():
+    from datetime import datetime, timezone
+    req = models.DemoRequest(
+        id=3, full_name="Ada", school_name="Bright Future", email="ada@school.com",
+        phone="08109198446", role="principal", message="Hi",
+    )
+    req.created_at = datetime(2026, 9, 29, 10, 0, tzinfo=timezone.utc)
+    return req
+
+
+def test_resend_is_used_when_key_is_set():
+    class Resp:
+        status_code = 200
+        text = "{}"
+    with patch("app.email_service.get_settings") as gs, \
+         patch("app.email_service.httpx.post", return_value=Resp()) as post:
+        gs.return_value.resend_api_key = "re_test"
+        gs.return_value.resend_from = "Nagari Website <onboarding@resend.dev>"
+        gs.return_value.notify_email = "nagarischoolsystem@gmail.com"
+        gs.return_value.smtp_user = ""
+        assert email_service.send_notification(_fake_req()) is True
+    kwargs = post.call_args.kwargs
+    assert post.call_args.args[0] == "https://api.resend.com/emails"
+    assert kwargs["headers"]["Authorization"] == "Bearer re_test"
+    body = kwargs["json"]
+    assert body["to"] == ["nagarischoolsystem@gmail.com"]
+    assert body["reply_to"] == "ada@school.com"
+    assert "Bright Future" in body["subject"] and body["html"] and body["text"]
+
+
+def test_resend_rejection_returns_false():
+    class Resp:
+        status_code = 403
+        text = "only your own address"
+    with patch("app.email_service.get_settings") as gs, \
+         patch("app.email_service.httpx.post", return_value=Resp()):
+        gs.return_value.resend_api_key = "re_test"
+        gs.return_value.resend_from = "x"
+        gs.return_value.notify_email = "n@x.com"
+        gs.return_value.smtp_user = ""
+        assert email_service.send_notification(_fake_req()) is False
+
+
+def test_db_url_normalisation_and_driver_loads():
+    from sqlalchemy import create_engine
+    from app.database import normalize_db_url
+    for raw in ("postgres://u:p@h/db?sslmode=require", "postgresql://u:p@h/db?sslmode=require"):
+        url = normalize_db_url(raw)
+        assert url == "postgresql+psycopg://u:p@h/db?sslmode=require"
+        create_engine(url)  # loads the psycopg driver without connecting
+    assert normalize_db_url("sqlite:///./x.db") == "sqlite:///./x.db"
+>>>>>>> Stashed changes

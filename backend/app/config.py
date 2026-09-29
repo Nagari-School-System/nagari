@@ -14,6 +14,14 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
 
+<<<<<<< Updated upstream
+=======
+    # Preferred in production: an HTTPS email API. Many hosts (including Render free)
+    # block SMTP ports, but HTTPS always works. If set, this is used instead of SMTP.
+    resend_api_key: str = ""
+    resend_from: str = "Nagari Website <onboarding@resend.dev>"
+
+>>>>>>> Stashed changes
     cors_origins: str = "http://localhost:3000"
     admin_api_key: str = ""
     rate_limit_per_hour: int = 5
