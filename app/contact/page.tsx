@@ -28,13 +28,91 @@ const phoneNumbers = [
   "08063732445",
 ];
 
-export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+// Backend field name -> form field id (used to show inline errors)
+const serverFieldToInput: Record<string, string> = {
+  full_name: "name",
+  school_name: "school",
+  email: "email",
+  phone: "phone",
+  role: "role",
+  message: "message",
+};
+
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
+
+export default function ContactPage() {
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const submitted = status === "success";
+  const submitting = status === "submitting";
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    setStatus("submitting");
+    setErrorMessage("");
+    setFieldErrors({});
+
+    try {
+      const response = await fetch(`${API_URL}/api/demo-requests`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: data.get("name"),
+          school_name: data.get("school"),
+          email: data.get("email"),
+          phone: data.get("phone"),
+          role: data.get("role"),
+          message: data.get("message"),
+          website: data.get("website"),
+        }),
+      });
+
+      if (response.ok) {
+        form.reset();
+        setStatus("success");
+        return;
+      }
+
+      const body = await response.json().catch(() => null);
+
+      if (response.status === 422 && body?.errors) {
+        const mapped: Record<string, string> = {};
+        for (const [field, message] of Object.entries(body.errors)) {
+          mapped[serverFieldToInput[field] ?? field] = String(message);
+        }
+        setFieldErrors(mapped);
+        setErrorMessage("Please check the highlighted fields and try again.");
+      } else if (response.status === 429) {
+        setErrorMessage(
+          "You've sent several requests recently. Please try again later or call us directly."
+        );
+      } else {
+        setErrorMessage(
+          "Something went wrong on our side. Please try again, or call or email us directly."
+        );
+      }
+      setStatus("error");
+    } catch {
+      setErrorMessage(
+        "We couldn't reach the server. Check your connection and try again, or call us directly."
+      );
+      setStatus("error");
+    }
   };
+
+  const fieldError = (id: string) =>
+    fieldErrors[id] ? (
+      <p className="mt-1.5 text-xs text-red-600">{fieldErrors[id]}</p>
+    ) : null;
 
   return (
     <main>
@@ -146,7 +224,13 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+            <form
+              onSubmit={handleSubmit}
+              onChange={() => {
+                if (status === "success") setStatus("idle");
+              }}
+              className="mt-8 space-y-6"
+            >
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label
@@ -164,6 +248,7 @@ export default function ContactPage() {
                     placeholder="Your full name"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-[#071F1A] outline-none transition placeholder:text-gray-400 focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20"
                   />
+                  {fieldError("name")}
                 </div>
 
                 <div>
@@ -182,6 +267,7 @@ export default function ContactPage() {
                     placeholder="Your school name"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-[#071F1A] outline-none transition placeholder:text-gray-400 focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20"
                   />
+                  {fieldError("school")}
                 </div>
               </div>
 
@@ -202,6 +288,7 @@ export default function ContactPage() {
                     placeholder="you@school.com"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-[#071F1A] outline-none transition placeholder:text-gray-400 focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20"
                   />
+                  {fieldError("email")}
                 </div>
 
                 <div>
@@ -220,6 +307,7 @@ export default function ContactPage() {
                     placeholder="Your phone number"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-[#071F1A] outline-none transition placeholder:text-gray-400 focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20"
                   />
+                  {fieldError("phone")}
                 </div>
               </div>
 
@@ -248,6 +336,7 @@ export default function ContactPage() {
                   </option>
                   <option value="other">Other</option>
                 </select>
+                  {fieldError("role")}
               </div>
 
               <div>
@@ -265,14 +354,39 @@ export default function ContactPage() {
                   placeholder="Tell us about your school or what you would like to discuss..."
                   className="w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-[#071F1A] outline-none transition placeholder:text-gray-400 focus:border-[#D4A72C] focus:ring-2 focus:ring-[#D4A72C]/20"
                 />
+                  {fieldError("message")}
               </div>
+
+              {/* Honeypot: hidden from real visitors, filled in by spam bots */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#D4A72C] px-6 py-3.5 font-semibold text-[#071F1A] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#E5BB4D] hover:shadow-md"
+                disabled={submitting}
+                className="w-full rounded-lg bg-[#D4A72C] px-6 py-3.5 font-semibold text-[#071F1A] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#E5BB4D] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
               >
-                {submitted ? "Request Received" : "Request a Demo"}
+                {submitting
+                  ? "Sending..."
+                  : submitted
+                    ? "Request Received"
+                    : "Request a Demo"}
               </button>
+
+              {status === "error" && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800"
+                >
+                  {errorMessage}
+                </div>
+              )}
 
               {submitted && (
                 <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm leading-6 text-green-800">
