@@ -13,41 +13,50 @@ const phoneNumbers = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#071F1A] text-white">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_0.8fr_1fr]">
+    <footer className="overflow-hidden bg-[#071F1A] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid gap-10 animate-[fadeUp_0.7s_ease-out] md:grid-cols-[1.4fr_0.8fr_1fr] md:gap-12">
+          {/* Brand */}
           <div className="max-w-md">
-            <a href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4A72C]">
-                <span className="text-xl font-bold text-[#071F1A]">N</span>
-              </div>
+            <a
+              href="/"
+              className="group inline-flex items-center gap-2.5 sm:gap-3"
+            >
+              <img
+                src="/nagari-logo.png"
+                alt="Nagari logo"
+                className="h-16 w-16 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20"
+              />
 
-              <div>
-                <div className="text-xl font-bold">Nagari</div>
+              <div className="leading-tight">
+                <div className="text-xl font-bold transition-colors duration-300 group-hover:text-[#D4A72C] sm:text-2xl">
+                  Nagari
+                </div>
 
-                <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-gray-400">
+                <div className="mt-1 text-[9px] uppercase tracking-[0.16em] text-gray-400 sm:text-[10px] sm:tracking-[0.18em]">
                   Building Better Schools
                 </div>
               </div>
             </a>
 
-            <p className="mt-6 leading-7 text-gray-400">
+            <p className="mt-5 max-w-md text-sm leading-6 text-gray-400 sm:mt-6 sm:text-base sm:leading-7">
               A school management platform designed to help schools organise
               their academic and administrative operations.
             </p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#D4A72C]">
+          {/* Explore */}
+          <div className="animate-[fadeUp_0.6s_ease-out_0.1s_both]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4A72C] sm:text-sm sm:tracking-wider">
               Explore
             </h3>
 
-            <div className="mt-5 space-y-3">
+            <div className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
               {quickLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="block text-sm text-gray-400 transition hover:text-white"
+                  className="block w-fit text-sm text-gray-400 transition-all duration-300 hover:translate-x-1 hover:text-white"
                 >
                   {link.name}
                 </a>
@@ -55,17 +64,18 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#D4A72C]">
+          {/* Contact */}
+          <div className="animate-[fadeUp_0.6s_ease-out_0.2s_both]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4A72C] sm:text-sm sm:tracking-wider">
               Contact
             </h3>
 
-            <div className="mt-5 space-y-3">
+            <div className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
               {phoneNumbers.map((number) => (
                 <a
                   key={number}
                   href={`tel:${number}`}
-                  className="block text-sm text-gray-400 transition hover:text-white"
+                  className="block w-fit text-sm text-gray-400 transition-all duration-300 hover:translate-x-1 hover:text-white"
                 >
                   {number}
                 </a>
@@ -73,7 +83,7 @@ export default function Footer() {
 
               <a
                 href="mailto:nagarischoolsystem@gmail.com"
-                className="block break-all text-sm text-gray-400 transition hover:text-white"
+                className="block max-w-full break-all text-sm text-gray-400 transition-colors duration-300 hover:text-white"
               >
                 nagarischoolsystem@gmail.com
               </a>
@@ -81,18 +91,17 @@ export default function Footer() {
 
             <a
               href="/contact"
-              className="mt-6 inline-block rounded-lg bg-[#D4A72C] px-5 py-2.5 text-sm font-semibold text-[#071F1A] transition hover:bg-[#E5BB4D]"
+              className="mt-5 inline-flex rounded-lg bg-[#D4A72C] px-5 py-2.5 text-sm font-semibold text-[#071F1A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E5BB4D] hover:shadow-md active:translate-y-0 active:scale-[0.98] sm:mt-6"
             >
               Request a Demo
             </a>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-6">
-          <div className="flex flex-col gap-3 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {new Date().getFullYear()} Nagari. All rights reserved.
-            </p>
+        {/* Bottom Bar */}
+        <div className="mt-10 border-t border-white/10 pt-5 sm:mt-14 sm:pt-6">
+          <div className="flex flex-col gap-2 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+            <p>© {new Date().getFullYear()} Nagari. All rights reserved.</p>
 
             <p>Building Better Schools</p>
           </div>
