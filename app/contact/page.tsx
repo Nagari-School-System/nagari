@@ -28,7 +28,7 @@ const phoneNumbers = [
   "08063732445",
 ];
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://nagari-api.onrender.com";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://nagari-api-prod.onrender.com";
 
 // Backend field name -> form field id (used to show inline errors)
 const serverFieldToInput: Record<string, string> = {

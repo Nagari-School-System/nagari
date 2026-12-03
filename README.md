@@ -31,6 +31,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
+The production site is https://nagari-schools.vercel.app. It deploys from this
+repository's `main` branch in the NAGARI Vercel team. Set
+`NEXT_PUBLIC_API_URL=https://nagari-api-prod.onrender.com` in Vercel for the
+contact form API.
+
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
