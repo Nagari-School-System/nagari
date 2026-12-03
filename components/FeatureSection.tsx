@@ -118,7 +118,7 @@ export default function FeatureSection() {
         {/* Bottom CTA */}
         <div className="mt-10 rounded-2xl border border-[#123B32]/10 bg-white p-6 text-center shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg animate-[fadeUp_0.7s_ease-out_0.3s_both] sm:mt-14 sm:p-10">
           <h3 className="text-xl font-bold text-[#071F1A] sm:text-2xl">
-            One platform for your school's operations
+            One platform for your school&apos;s operations
           </h3>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-600 sm:text-base sm:leading-7">

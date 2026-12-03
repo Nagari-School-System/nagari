@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -18,14 +20,16 @@ export default function Navbar() {
       <nav className="border-b border-white/10 bg-[#071F1A]/95 shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[76px] lg:px-8">
           {/* Logo */}
-          <a
+          <Link
             href="/"
             className="group flex items-center gap-2.5 sm:gap-3"
             aria-label="Nagari home"
           >
-            <img
+            <Image
               src="/nagari-logo.png"
               alt="Nagari logo"
+              width={72}
+              height={72}
               className="h-14 w-14 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16 lg:h-[72px] lg:w-[72px]"
             />
 
@@ -38,7 +42,7 @@ export default function Navbar() {
                 Building Better Schools
               </div>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop navigation */}
           <div className="hidden items-center gap-5 md:flex lg:gap-7">

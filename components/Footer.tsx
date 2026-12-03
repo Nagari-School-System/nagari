@@ -1,3 +1,6 @@
+import Link from "next/link";
+import Image from "next/image";
+
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "Features", href: "/features" },
@@ -18,13 +21,15 @@ export default function Footer() {
         <div className="grid gap-10 animate-[fadeUp_0.7s_ease-out] md:grid-cols-[1.4fr_0.8fr_1fr] md:gap-12">
           {/* Brand */}
           <div className="max-w-md">
-            <a
+            <Link
               href="/"
               className="group inline-flex items-center gap-2.5 sm:gap-3"
             >
-              <img
+              <Image
                 src="/nagari-logo.png"
                 alt="Nagari logo"
+                width={80}
+                height={80}
                 className="h-16 w-16 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20"
               />
 
@@ -37,7 +42,7 @@ export default function Footer() {
                   Building Better Schools
                 </div>
               </div>
-            </a>
+            </Link>
 
             <p className="mt-5 max-w-md text-sm leading-6 text-gray-400 sm:mt-6 sm:text-base sm:leading-7">
               A school management platform designed to help schools organise

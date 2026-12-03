@@ -125,7 +125,7 @@ export default function ContactPage() {
           </p>
 
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Let's Talk About Your School
+            Let&apos;s Talk About Your School
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-300">
@@ -143,11 +143,11 @@ export default function ContactPage() {
             </p>
 
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#071F1A]">
-              Let's start a conversation
+              Let&apos;s start a conversation
             </h2>
 
             <p className="mt-5 leading-7 text-gray-600">
-              Whether you want to see the platform, discuss your school's
+              Whether you want to see the platform, discuss your school&apos;s
               needs, or simply learn more about Nagari, you can reach us
               directly.
             </p>
@@ -219,7 +219,7 @@ export default function ContactPage() {
               </h2>
 
               <p className="mt-2 text-sm leading-6 text-gray-500">
-                Fill in your details and we'll have the information needed to
+                Fill in your details and we&apos;ll have the information needed to
                 start the conversation.
               </p>
             </div>

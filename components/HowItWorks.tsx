@@ -41,7 +41,7 @@ export default function HowItWorks() {
 
           <p className="mt-4 text-base leading-7 text-gray-600 sm:mt-5 sm:text-lg sm:leading-8">
             Getting started with Nagari is designed to be straightforward,
-            with the process centred around understanding your school's needs.
+            with the process centred around understanding your school&apos;s needs.
           </p>
         </div>
 
