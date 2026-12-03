@@ -59,6 +59,13 @@ export default function Navbar() {
             ))}
 
             <a
+              href="https://nagari-portal.vercel.app/login"
+              className="rounded-md px-2 py-2 text-sm font-semibold text-white underline decoration-[#D4A72C] underline-offset-8 transition-colors hover:text-[#E5BB4D]"
+            >
+              Portal sign in
+            </a>
+
+            <a
               href="/contact"
               className="ml-1 rounded-lg bg-[#D4A72C] px-4 py-2.5 text-sm font-semibold text-[#071F1A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E5BB4D] hover:shadow-md active:translate-y-0 lg:px-5"
             >
@@ -130,6 +137,14 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
+
+            <a
+              href="https://nagari-portal.vercel.app/login"
+              onClick={() => setIsMenuOpen(false)}
+              className="border-b border-white/5 py-3.5 text-sm font-semibold text-white"
+            >
+              Portal sign in
+            </a>
 
             <a
               href="/contact"
